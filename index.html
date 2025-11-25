@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <title>7 KAIH - Menu Beribadah</title><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Canva SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+    }
+    /* Fokus yang jelas untuk aksesibilitas */
+    :focus-visible {
+      outline: 2px solid #004aad;
+      outline-offset: 2px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full w-full m-0 p-0">
+  <div id="app-root" class="h-full w-full flex items-center justify-center bg-[#E0FBE2]">
+   <div id="main-container" class="w-full max-w-4xl h-full max-h-[90%] mx-4 my-4 bg-[#F5FFF6] rounded-3xl shadow-xl flex flex-col overflow-hidden"><!-- HEADER -->
+    <header class="px-6 py-4 border-b border-[#B4E5B8] flex items-center justify-between">
+     <div>
+      <h1 id="app-title" class="font-semibold text-[#163020]">7 Kebiasaan Anak Indonesia Hebat</h1>
+      <p id="app-subtitle" class="text-sm text-[#4C6B52] mt-1">Pilih menu untuk mulai mengisi kebiasaan harian</p>
+     </div><!-- Logo sederhana KAIH -->
+     <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#06D001]" aria-hidden="true"><span class="text-white font-bold text-xl">K</span>
+     </div>
+    </header>
+    <main id="main-content" class="flex-1 overflow-auto px-6 py-5"><!-- HALAMAN MENU AWAL -->
+     <section id="home-view" class="flex flex-col gap-4" aria-label="Menu Utama Kebiasaan">
+      <h2 class="font-semibold text-[#163020]">Menu Kebiasaan Harian</h2><!-- Kotak ucapan/menu Beribadah --> <button id="menu-beribadah" type="button" class="w-full text-left rounded-2xl px-5 py-4 shadow-md transition transform hover:-translate-y-0.5 hover:shadow-lg focus-visible:shadow-xl bg-[#06D001]">
+       <div class="flex items-center justify-between gap-4">
+        <div>
+         <p id="menu-beribadah-text" class="font-semibold text-white">Menu Beribadah</p>
+         <p class="text-sm text-white/90 mt-1">Catat kebiasaan shalat dan ibadah lainnya hari ini.</p>
+        </div><!-- Ikon sederhana -->
+        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-white/20"><span class="text-white text-xl">✨</span>
+        </div>
+       </div></button>
+     </section><!-- HALAMAN FORM BERIBADAH -->
+     <section id="form-view" class="hidden flex-col gap-5" aria-label="Form Kebiasaan Beribadah">
+      <div class="flex items-center justify-between gap-3 mb-2">
+       <h2 id="form-title" class="font-semibold text-[#163020]">Catatan Kebiasaan Beribadah</h2><button id="back-to-menu" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#B4E5B8] text-[#163020] bg-white/80 hover:bg-white transition text-xs font-medium"> <span aria-hidden="true">←</span> <span id="back-button-text-span">Kembali ke Menu</span> </button>
+      </div>
+      <form id="ibadah-form" class="space-y-4"><!-- INFO UMUM -->
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="flex flex-col gap-1"><label for="tanggal" class="text-xs font-medium text-[#163020]"> Tanggal (dd-mm-yyyy) </label> <input id="tanggal" name="tanggal" type="text" placeholder="contoh: 01-08-2025" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+        </div>
+        <div class="flex flex-col gap-1"><label for="nama_murid" class="text-xs font-medium text-[#163020]"> Nama Murid </label> <input id="nama_murid" name="nama_murid" type="text" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+        </div>
+        <div class="flex flex-col gap-1"><label for="kelas" class="text-xs font-medium text-[#163020]"> Kelas </label> <input id="kelas" name="kelas" type="text" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+        </div>
+       </div><!-- BLOK SHALAT -->
+       <div class="rounded-2xl border border-[#B4E5B8] bg-white/80 px-4 py-3 space-y-3">
+        <h3 class="text-xs font-semibold text-[#163020]">Shalat Wajib</h3><!-- Helper text -->
+        <p class="text-[11px] text-[#4C6B52]">Pilih <span class="font-semibold">"ya"</span> jika shalat dikerjakan. Jika "ya" tulis <span class="italic">"-"</span> di kolom alasan, jika "tidak" tulis alasannya.</p><!-- Item template: label + dropdown + alasan -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><!-- Subuh -->
+         <div class="flex flex-col gap-1"><label for="subuh" class="text-xs font-medium text-[#163020]"> Subuh </label> <select id="subuh" name="subuh" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required> <option value="">Pilih</option> <option value="ya">ya</option> <option value="tidak">tidak</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="alasan_subuh" class="text-xs font-medium text-[#163020]"> Alasan Subuh </label> <input id="alasan_subuh" name="alasan_subuh" type="text" placeholder="Jika &quot;ya&quot; tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+         </div><!-- Zuhur -->
+         <div class="flex flex-col gap-1"><label for="zuhur" class="text-xs font-medium text-[#163020]"> Zuhur </label> <select id="zuhur" name="zuhur" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required> <option value="">Pilih</option> <option value="ya">ya</option> <option value="tidak">tidak</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="alasan_zuhur" class="text-xs font-medium text-[#163020]"> Alasan Zuhur </label> <input id="alasan_zuhur" name="alasan_zuhur" type="text" placeholder="Jika &quot;ya&quot; tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+         </div><!-- Ashar -->
+         <div class="flex flex-col gap-1"><label for="ashar" class="text-xs font-medium text-[#163020]"> Ashar </label> <select id="ashar" name="ashar" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required> <option value="">Pilih</option> <option value="ya">ya</option> <option value="tidak">tidak</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="alasan_ashar" class="text-xs font-medium text-[#163020]"> Alasan Ashar </label> <input id="alasan_ashar" name="alasan_ashar" type="text" placeholder="Jika &quot;ya&quot; tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+         </div><!-- Magrib -->
+         <div class="flex flex-col gap-1"><label for="magrib" class="text-xs font-medium text-[#163020]"> Magrib </label> <select id="magrib" name="magrib" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required> <option value="">Pilih</option> <option value="ya">ya</option> <option value="tidak">tidak</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="alasan_magrib" class="text-xs font-medium text-[#163020]"> Alasan Magrib </label> <input id="alasan_magrib" name="alasan_magrib" type="text" placeholder="Jika &quot;ya&quot; tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+         </div><!-- Isya -->
+         <div class="flex flex-col gap-1"><label for="isya" class="text-xs font-medium text-[#163020]"> Isya </label> <select id="isya" name="isya" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required> <option value="">Pilih</option> <option value="ya">ya</option> <option value="tidak">tidak</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="alasan_isya" class="text-xs font-medium text-[#163020]"> Alasan Isya </label> <input id="alasan_isya" name="alasan_isya" type="text" placeholder="Jika &quot;ya&quot; tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001]" required>
+         </div>
+        </div>
+       </div><!-- IBADAH LAINNYA -->
+       <div class="flex flex-col gap-1"><label for="ibadah_lainnya" class="text-xs font-medium text-[#163020]"> Ibadah Lainnya </label> <textarea id="ibadah_lainnya" name="ibadah_lainnya" rows="2" placeholder="Jika ada, tuliskan jenis ibadahnya. Jika tidak ada, tulis &quot;-&quot;" class="w-full rounded-xl border border-[#B4E5B8] bg-white px-3 py-2 text-xs text-[#163020] placeholder:text-[#4C6B52]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06D001] resize-none" required></textarea>
+       </div><!-- PESAN STATUS -->
+       <div id="status-message" class="hidden rounded-xl border px-3 py-2 text-xs mt-1" role="status" aria-live="polite"></div><!-- TOMBOL AKSI -->
+       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mt-4">
+        <p class="text-[11px] text-[#4C6B52]">Data akan tersimpan ke Canva Sheet setelah tombol <span class="font-semibold">Simpan Data</span> ditekan.</p><button id="save-button" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#004AAD] text-white px-5 py-2 text-xs font-semibold shadow-md hover:bg-[#003A85] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#06D001] focus-visible:ring-offset-[#F5FFF6] disabled:opacity-60 disabled:cursor-not-allowed"> <span id="save-button-text-span">Simpan Data</span> <span id="save-loading-spinner" class="hidden w-3 h-3 border-2 border-white/60 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span> </button>
+       </div>
+      </form>
+     </section>
+    </main>
+    <footer class="px-6 py-3 border-t border-[#B4E5B8] bg-[#F5FFF6]">
+     <p id="footer-text" class="text-[10px] text-[#4C6B52]">KAIH - Beribadah dengan disiplin adalah salah satu kebiasaan hebat.</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // ----------------------
+    // Konfigurasi Edit Panel
+    // ----------------------
+    const defaultConfig = {
+      app_title: "7 Kebiasaan Anak Indonesia Hebat",
+      menu_beribadah_label: "Menu Beribadah",
+      form_title: "Catatan Kebiasaan Beribadah",
+      save_button_text: "Simpan Data",
+      back_button_text: "Kembali ke Menu",
+      // Kapabilitas tampilan
+      background_color: "#E0FBE2",   // BACKGROUND
+      surface_color: "#F5FFF6",      // SECONDARY_SURFACE
+      text_color: "#163020",         // TEXT
+      primary_action_color: "#004AAD", // PRIMARY_ACTION
+      secondary_action_color: "#06D001", // SECONDARY_ACTION (juga warna kotak ucapan)
+      font_family: "Poppins",
+      font_size: 14
+    };
+
+    function applyConfigToUI(config) {
+      const effective = Object.assign({}, defaultConfig, config || {});
+      const baseFont = effective.font_family || defaultConfig.font_family;
+      const baseSize = Number(effective.font_size || defaultConfig.font_size) || 14;
+      const fontStack = baseFont + ", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+      // Elemen utama
+      const appRoot = document.getElementById("app-root");
+      const mainContainer = document.getElementById("main-container");
+      const appTitle = document.getElementById("app-title");
+      const appSubtitle = document.getElementById("app-subtitle");
+      const formTitle = document.getElementById("form-title");
+      const footerText = document.getElementById("footer-text");
+      const menuBeribadah = document.getElementById("menu-beribadah");
+      const menuBeribadahText = document.getElementById("menu-beribadah-text");
+      const backButtonTextSpan = document.getElementById("back-button-text-span");
+      const saveButtonTextSpan = document.getElementById("save-button-text-span");
+
+      // Warna latar
+      if (appRoot) {
+        appRoot.style.backgroundColor = effective.background_color;
+        appRoot.style.fontFamily = fontStack;
+      }
+      if (mainContainer) {
+        mainContainer.style.backgroundColor = effective.surface_color;
+      }
+
+      // Warna teks umum
+      const textColor = effective.text_color;
+      if (appTitle) appTitle.style.color = textColor;
+      if (appSubtitle) appSubtitle.style.color = "#4C6B52";
+      if (formTitle) formTitle.style.color = textColor;
+      if (footerText) footerText.style.color = "#4C6B52";
+
+      // Menu Beribadah kotak ucapan (pakai warna hijau khusus)
+      if (menuBeribadah) {
+        menuBeribadah.style.backgroundColor = effective.secondary_action_color;
+      }
+      if (menuBeribadahText) {
+        menuBeribadahText.textContent = effective.menu_beribadah_label || defaultConfig.menu_beribadah_label;
+      }
+
+      // Tombol utama/simpan
+      const saveButton = document.getElementById("save-button");
+      if (saveButton) {
+        saveButton.style.backgroundColor = effective.primary_action_color;
+      }
+
+      // Teks edit panel
+      if (appTitle) {
+        appTitle.textContent = effective.app_title || defaultConfig.app_title;
+      }
+      if (formTitle) {
+        formTitle.textContent = effective.form_title || defaultConfig.form_title;
+      }
+      if (saveButtonTextSpan) {
+        saveButtonTextSpan.textContent = effective.save_button_text || defaultConfig.save_button_text;
+      }
+      if (backButtonTextSpan) {
+        backButtonTextSpan.textContent = effective.back_button_text || defaultConfig.back_button_text;
+      }
+
+      // Skala ukuran font
+      const headingSize = baseSize * 1.5;
+      const subheadingSize = baseSize * 1.2;
+      const bodySize = baseSize;
+      const smallSize = baseSize * 0.8;
+      const tinySize = baseSize * 0.75;
+
+      if (appTitle) {
+        appTitle.style.fontSize = headingSize + "px";
+        appTitle.style.fontFamily = fontStack;
+      }
+      if (appSubtitle) {
+        appSubtitle.style.fontSize = smallSize + "px";
+        appSubtitle.style.fontFamily = fontStack;
+      }
+      if (formTitle) {
+        formTitle.style.fontSize = subheadingSize + "px";
+        formTitle.style.fontFamily = fontStack;
+      }
+      if (footerText) {
+        footerText.style.fontSize = tinySize + "px";
+        footerText.style.fontFamily = fontStack;
+      }
+      if (menuBeribadahText) {
+        menuBeribadahText.style.fontSize = bodySize + "px";
+        menuBeribadahText.style.fontFamily = fontStack;
+      }
+
+      // Semua input, select, textarea & label pakai font yang sama dan skala
+      const labels = document.querySelectorAll("label");
+      labels.forEach((el) => {
+        el.style.fontFamily = fontStack;
+        el.style.fontSize = smallSize + "px";
+        el.style.color = textColor;
+      });
+
+      const controls = document.querySelectorAll("input, select, textarea, button");
+      controls.forEach((el) => {
+        el.style.fontFamily = fontStack;
+        el.style.fontSize = smallSize + "px";
+      });
+
+      const paragraphs = document.querySelectorAll("p");
+      paragraphs.forEach((el) => {
+        if (el.id === "footer-text") return;
+        el.style.fontFamily = fontStack;
+        // Biarkan ukuran default tailwind untuk hierarchy visual, kecuali sudah di-set di atas
+      });
+    }
+
+    // Inisialisasi Element SDK
+    (function initElementSdk() {
+      if (!window.elementSdk) {
+        // Jika SDK belum tersedia, tunggu sebentar lalu coba lagi
+        setTimeout(initElementSdk, 50);
+        return;
+      }
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfigToUI(config);
+        },
+        mapToCapabilities: (config) => {
+          const effective = Object.assign({}, defaultConfig, config || {});
+          return {
+            recolorables: [
+              {
+                get: () => window.elementSdk.config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  window.elementSdk.config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => window.elementSdk.config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  window.elementSdk.config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => window.elementSdk.config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  window.elementSdk.config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => window.elementSdk.config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  window.elementSdk.config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: () => window.elementSdk.config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  window.elementSdk.config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => window.elementSdk.config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                window.elementSdk.config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => window.elementSdk.config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                window.elementSdk.config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const effective = Object.assign({}, defaultConfig, config || {});
+          return new Map([
+            ["app_title", effective.app_title],
+            ["menu_beribadah_label", effective.menu_beribadah_label],
+            ["form_title", effective.form_title],
+            ["save_button_text", effective.save_button_text],
+            ["back_button_text", effective.back_button_text]
+          ]);
+        }
+      });
+
+      // Terapkan config awal
+      applyConfigToUI(window.elementSdk.config || defaultConfig);
+    })();
+
+    // ----------------------
+    // Data SDK & Logika Form
+    // ----------------------
+    let currentRecordCount = 0;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        // Hanya simpan jumlah total, tidak menampilkan daftar
+        currentRecordCount = Array.isArray(data) ? data.length : 0;
+      }
+    };
+
+    async function initDataSdk() {
+      if (!window.dataSdk) {
+        setTimeout(initDataSdk, 50);
+        return;
+      }
+      const initResult = await window.dataSdk.init(dataHandler);
+      if (!initResult.isOk) {
+        const statusMessage = document.getElementById("status-message");
+        if (statusMessage) {
+          statusMessage.classList.remove("hidden");
+          statusMessage.textContent =
+            "Gagal menyiapkan penyimpanan data. Silakan coba lagi nanti.";
+          statusMessage.className =
+            "rounded-xl border px-3 py-2 text-xs mt-1 border-red-300 bg-red-50 text-red-700";
+        }
+      }
+    }
+
+    initDataSdk();
+
+    // ----------------------
+    // Navigasi Tampilan
+    // ----------------------
+    const homeView = document.getElementById("home-view");
+    const formView = document.getElementById("form-view");
+    const menuBeribadahBtn = document.getElementById("menu-beribadah");
+    const backToMenuBtn = document.getElementById("back-to-menu");
+
+    function showHomeView() {
+      if (homeView) homeView.classList.remove("hidden");
+      if (formView) formView.classList.add("hidden");
+    }
+
+    function showFormView() {
+      if (homeView) homeView.classList.add("hidden");
+      if (formView) formView.classList.remove("hidden");
+    }
+
+    if (menuBeribadahBtn) {
+      menuBeribadahBtn.addEventListener("click", () => {
+        showFormView();
+      });
+    }
+
+    if (backToMenuBtn) {
+      backToMenuBtn.addEventListener("click", () => {
+        showHomeView();
+      });
+    }
+
+    // ----------------------
+    // Simpan Data ke Canva Sheet
+    // ----------------------
+    const formEl = document.getElementById("ibadah-form");
+    const saveButton = document.getElementById("save-button");
+    const saveSpinner = document.getElementById("save-loading-spinner");
+    const statusMessage = document.getElementById("status-message");
+
+    function setLoadingState(isLoading) {
+      if (saveButton) {
+        saveButton.disabled = isLoading;
+      }
+      if (saveSpinner) {
+        saveSpinner.classList.toggle("hidden", !isLoading);
+      }
+    }
+
+    function showStatus(type, text) {
+      if (!statusMessage) return;
+      statusMessage.classList.remove("hidden");
+      statusMessage.textContent = text;
+
+      if (type === "success") {
+        statusMessage.className =
+          "rounded-xl border px-3 py-2 text-xs mt-1 border-emerald-300 bg-emerald-50 text-emerald-700";
+      } else if (type === "error") {
+        statusMessage.className =
+          "rounded-xl border px-3 py-2 text-xs mt-1 border-red-300 bg-red-50 text-red-700";
+      } else {
+        statusMessage.className =
+          "rounded-xl border px-3 py-2 text-xs mt-1 border-[#B4E5B8] bg-white text-[#163020]";
+      }
+    }
+
+    if (formEl) {
+      formEl.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!window.dataSdk) {
+          showStatus("error", "Penyimpanan belum siap. Silakan tunggu sebentar lalu coba lagi.");
+          return;
+        }
+
+        if (currentRecordCount >= 999) {
+          showStatus(
+            "error",
+            "Data sudah mencapai batas maksimum (999 baris). Hapus beberapa data terlebih dahulu."
+          );
+          return;
+        }
+
+        const tanggal = document.getElementById("tanggal").value.trim();
+        const nama_murid = document.getElementById("nama_murid").value.trim();
+        const kelas = document.getElementById("kelas").value.trim();
+        const subuh = document.getElementById("subuh").value || "";
+        const alasan_subuh = document.getElementById("alasan_subuh").value.trim();
+        const zuhur = document.getElementById("zuhur").value || "";
+        const alasan_zuhur = document.getElementById("alasan_zuhur").value.trim();
+        const ashar = document.getElementById("ashar").value || "";
+        const alasan_ashar = document.getElementById("alasan_ashar").value.trim();
+        const magrib = document.getElementById("magrib").value || "";
+        const alasan_magrib = document.getElementById("alasan_magrib").value.trim();
+        const isya = document.getElementById("isya").value || "";
+        const alasan_isya = document.getElementById("alasan_isya").value.trim();
+        const ibadah_lainnya = document.getElementById("ibadah_lainnya").value.trim();
+
+        // Validasi sederhana tanggal dd-mm-yyyy (opsional tapi membantu)
+        const tanggalPattern = /^\d{2}-\d{2}-\d{4}$/;
+        if (!tanggalPattern.test(tanggal)) {
+          showStatus("error", "Format tanggal harus dd-mm-yyyy, contoh: 01-08-2025.");
+          return;
+        }
+
+        setLoadingState(true);
+        showStatus("info", "Menyimpan data, mohon tunggu...");
+
+        const record = {
+          tanggal,
+          nama_murid,
+          kelas,
+          subuh,
+          alasan_subuh,
+          zuhur,
+          alasan_zuhur,
+          ashar,
+          alasan_ashar,
+          magrib,
+          alasan_magrib,
+          isya,
+          alasan_isya,
+          ibadah_lainnya,
+          created_at: new Date().toISOString()
+        };
+
+        const result = await window.dataSdk.create(record);
+
+        setLoadingState(false);
+
+        if (result.isOk) {
+          showStatus("success", "Data berhasil disimpan ke Canva Sheet.");
+          formEl.reset();
+        } else {
+          showStatus(
+            "error",
+            "Gagal menyimpan data. Silakan periksa koneksi dan coba lagi."
+          );
+        }
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a419fca8060454a',t:'MTc2NDA3ODcyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
